@@ -12,7 +12,7 @@
 
 Zeigt deine lokale Spiele- und Homebrew-Sammlung für PS5 und PS4 mit Covern an. Läuft komplett offline.
 
-**Version 0.9a** (frühe Vorabversion) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
+**Version 0.9.1a** (frühe Vorabversion) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
 
 ### Funktionen
 
@@ -73,7 +73,7 @@ Dies ist ein unabhängiges Projekt und kein Produkt von Sony Interactive Enterta
 
 Shows your local PS5 and PS4 game and homebrew collection with cover art. Runs entirely offline.
 
-**Version 0.9a** (early preview) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
+**Version 0.9.1a** (early preview) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
 
 ### Features
 
@@ -134,7 +134,7 @@ This is an independent project. It is not a Sony Interactive Entertainment produ
 
 Показывает вашу локальную коллекцию игр и homebrew для PS5 и PS4 с обложками. Работает полностью офлайн.
 
-**Версия 0.9a** (ранняя предварительная версия) · [Скачать](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
+**Версия 0.9.1a** (ранняя предварительная версия) · [Скачать](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
 
 ### Возможности
 

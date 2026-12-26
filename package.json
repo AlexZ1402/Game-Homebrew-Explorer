@@ -1,7 +1,7 @@
 {
   "name": "game-homebrew-explorer",
-  "version": "0.9.0-a",
-  "displayVersion": "0.9a",
+  "version": "0.9.1-a",
+  "displayVersion": "0.9.1a",
   "private": true,
   "description": "Zeigt deine lokale Spiele- und Homebrew-Sammlung offline mit Covern an",
   "license": "GPL-3.0-or-later",
