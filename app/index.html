@@ -23,6 +23,7 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px so
 #tabs button{border:0;background:none;border-radius:8px 8px 0 0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;min-height:48px}
 #tabs button:hover{color:var(--text)}
 #tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+#tabs b{font-weight:inherit}
 #tabs span{color:var(--muted);font-weight:400;margin-left:4px;font-variant-numeric:tabular-nums}
 #tabs button:focus-visible{outline-offset:-3px}
 .kind{display:flex;align-items:center;gap:12px;margin-bottom:20px;color:var(--muted)}
@@ -32,8 +33,9 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px so
 #dRelList button{background:var(--bg);text-align:left;overflow-wrap:anywhere}
 .bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
 h1{font-size:1.3rem;margin:0 auto 0 0;font-weight:600}
+#lang{padding:6px 10px}
 .bar input[type=search],.bar select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px}
-.bar input[type=search]{width:min(240px,100%)}
+.bar input[type=search]{width:clamp(150px,13vw,240px)}
 .cols{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .cols input{width:110px;accent-color:var(--accent)}
 .cols output{min-width:1.4em;color:var(--text);font-variant-numeric:tabular-nums}
@@ -74,25 +76,26 @@ dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
 <header>
   <div class="bar">
     <h1>Game-Homebrew-Explorer</h1>
-    <input type="search" id="q" placeholder="Spiel oder ID suchen" aria-label="Spiel oder ID suchen">
-    <select id="platform" aria-label="Konsole"><option value="">PS5 und PS4</option><option>PS5</option><option>PS4</option></select>
-    <select id="sort" aria-label="Sortierung"><option value="title">Name A–Z</option><option value="new">Zuletzt geändert</option><option value="id">Titel-ID</option></select>
-    <button id="rescan" hidden>Neu einlesen</button>
-    <button id="add" class="main">Ordner hinzufügen</button>
+    <input type="search" id="q" data-label="search">
+    <select id="platform" data-label="console"><option value="" data-t="both"></option><option>PS5</option><option>PS4</option></select>
+    <select id="sort" data-label="sort"><option value="title" data-t="byName"></option><option value="new" data-t="byNew"></option><option value="id" data-t="titleId"></option></select>
+    <button id="rescan" data-t="rescan" hidden></button>
+    <button id="add" class="main" data-t="add"></button>
   </div>
   <div class="bar second">
-    <div id="tabs" role="tablist" aria-label="Art" hidden>
-      <button role="tab" aria-controls="grid" data-kind="Spiel">Spiele <span></span></button>
-      <button role="tab" aria-controls="grid" data-kind="Update">Updates <span></span></button>
-      <button role="tab" aria-controls="grid" data-kind="DLC">DLC <span></span></button>
+    <div id="tabs" role="tablist" data-label="type" hidden>
+      <button role="tab" aria-controls="grid" data-kind="Spiel"><b data-t="games"></b> <span></span></button>
+      <button role="tab" aria-controls="grid" data-kind="Update"><b data-t="updates"></b> <span></span></button>
+      <button role="tab" aria-controls="grid" data-kind="DLC"><b data-t="dlc"></b> <span></span></button>
     </div>
-    <label class="cols">Pro Reihe <input type="range" id="cols" min="2" max="10" value="5"><output id="colsOut">5</output></label>
+    <select id="lang" aria-label="Sprache / Language / Язык"><option value="de">Deutsch</option><option value="en">English</option><option value="ru">Русский</option></select>
+    <label class="cols"><span data-t="perRow"></span> <input type="range" id="cols" min="2" max="10" value="5"><output id="colsOut">5</output></label>
     <div id="roots"></div>
   </div>
 </header>
 <div id="status" role="status"></div>
 <main>
-  <div id="grid" role="tabpanel" aria-label="Einträge"></div>
+  <div id="grid" role="tabpanel" data-label="entries"></div>
   <div id="empty"><h2 id="emptyTitle"></h2><p id="emptyText"></p></div>
 </main>
 <dialog id="dlg" aria-labelledby="dTitle">
@@ -100,16 +103,16 @@ dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
     <div class="cover" id="dCover"></div>
     <div>
       <h2 id="dTitle"></h2>
-      <form id="dForm" hidden><input id="dInput" aria-label="Name des Spiels" autocomplete="off"><button class="main">Speichern</button></form>
+      <form id="dForm" hidden><input id="dInput" data-label="gameName" autocomplete="off"><button class="main" data-t="save"></button></form>
       <dl id="dInfo"></dl>
-      <label class="kind">Art <select id="dKind"><option value="Spiel">Spiel</option><option value="Update">Update</option><option value="DLC">DLC</option></select></label>
+      <label class="kind"><span data-t="type"></span> <select id="dKind"><option value="Spiel" data-t="game"></option><option value="Update" data-t="update"></option><option value="DLC" data-t="dlc"></option></select></label>
       <div id="dRel"><h3 id="dRelTitle"></h3><div id="dRelList"></div></div>
       <div class="acts">
-        <button id="dPick">Eigenes Cover</button>
-        <button id="dName">Name ändern</button>
-        <button id="dShow" hidden>Im Ordner zeigen</button>
-        <button id="dReset">Original wiederherstellen</button>
-        <button id="dClose">Schließen</button>
+        <button id="dPick" data-t="ownCover"></button>
+        <button id="dName" data-t="rename"></button>
+        <button id="dShow" data-t="show" hidden></button>
+        <button id="dReset" data-t="reset"></button>
+        <button id="dClose" data-t="close"></button>
       </div>
     </div>
   </div>
@@ -123,8 +126,77 @@ const $ = id => document.getElementById(id);
 const IMAGE_EXT = /(\.(pkg|exfat|ffpkg|ffpfs|ffpfsc|img))+$/i;
 const ID_RE = /(PPSA|CUSA)[\s_-]?(\d{5})/i;
 const MAX_DEPTH = 6;
-const SCAN_VERSION = 4; // erhöhen, wenn sich die Erkennung ändert
+const SCAN_VERSION = 5; // erhöhen, wenn sich die Erkennung ändert
 let games = [], roots = [], custom = {}, busy = false, current = null;
+
+/* ---------- Sprachen ---------- */
+const TEXT = {
+  de: {
+    search: 'Spiel oder ID suchen', console: 'Konsole', both: 'PS5 und PS4', sort: 'Sortierung', byName: 'Name A–Z', byNew: 'Zuletzt geändert', titleId: 'Titel-ID',
+    rescan: 'Neu einlesen', add: 'Ordner hinzufügen', type: 'Art', games: 'Spiele', updates: 'Updates', dlc: 'DLC', perRow: 'Pro Reihe', entries: 'Einträge',
+    game: 'Spiel', update: 'Update', gameName: 'Name des Spiels', save: 'Speichern', ownCover: 'Eigenes Cover', rename: 'Name ändern', show: 'Im Ordner zeigen',
+    reset: 'Original wiederherstellen', close: 'Schließen', version: 'Version', firmware: 'Firmware ab', format: 'Format', size: 'Größe', location: 'Speicherort',
+    note: 'Hinweis', guessed: 'Titel aus dem Dateinamen abgeleitet', belongs: 'Gehört zu', extras: 'Updates und DLC', folder: 'Ordner', GB: 'GB', MB: 'MB',
+    forGame: t => `für ${t}`, nUpdates: { one: '# Update', other: '# Updates' },
+    reading: (p, n) => `Lese ${p} … ${n} gefunden`, done: { one: '# Eintrag eingelesen.', other: '# Einträge eingelesen.' },
+    unreadable: (n, f) => `Nicht lesbar in „${f}“: ${n}.`, offline: f => `„${f}“ ist nicht erreichbar. Ist das Laufwerk angeschlossen?`,
+    notSaved: 'Die Liste konnte nicht gespeichert werden und ist nach dem Schließen weg.', changeNotSaved: 'Die Änderung konnte nicht gespeichert werden.',
+    openFailed: m => `Der Ordner konnte nicht geöffnet werden: ${m}`, denied: f => `Kein Zugriff auf: ${f}. Bitte nochmal „Neu einlesen“ drücken und den Zugriff erlauben.`,
+    improved: 'Die Erkennung wurde verbessert. Bitte einmal „Neu einlesen“ drücken oder den Ordner neu hinzufügen.',
+    noHit: 'Kein Treffer in diesem Tab', noHitText: 'Ändere die Suche oder den Filter. Die Zahlen an den Tabs zeigen Treffer.',
+    noSpiel: 'Keine Spiele erkannt', noUpdate: 'Keine Updates erkannt', noDLC: 'Keine DLC erkannt', noKindText: 'Falsch einsortiert? Öffne den Eintrag in einem anderen Tab und ändere dort die Art.',
+    nothing: 'Keine Spiele gefunden', nothingText: 'Erkannt werden Spielordner mit „sce_sys“ sowie PKG-, exFAT-, FFPKG- und FFPFSC-Dateien.',
+    start: 'Wo liegt deine Sammlung?', startText: 'Füge den Ordner hinzu. Unterordner werden mit durchsucht, deine Dateien werden nur gelesen und bleiben auf diesem PC.',
+    remove: 'Aus der Liste nehmen (Dateien bleiben)', removeOne: f => `„${f}“ aus der Liste nehmen`, pick: 'Ordner mit deiner Sammlung wählen'
+  },
+  en: {
+    search: 'Search game or ID', console: 'Console', both: 'PS5 and PS4', sort: 'Sort by', byName: 'Name A–Z', byNew: 'Recently changed', titleId: 'Title ID',
+    rescan: 'Rescan', add: 'Add folder', type: 'Type', games: 'Games', updates: 'Updates', dlc: 'DLC', perRow: 'Per row', entries: 'Entries',
+    game: 'Game', update: 'Update', gameName: 'Name of the game', save: 'Save', ownCover: 'Custom cover', rename: 'Rename', show: 'Show in folder',
+    reset: 'Restore original', close: 'Close', version: 'Version', firmware: 'Firmware from', format: 'Format', size: 'Size', location: 'Location',
+    note: 'Note', guessed: 'Title derived from the file name', belongs: 'Belongs to', extras: 'Updates and DLC', folder: 'Folder', GB: 'GB', MB: 'MB',
+    forGame: t => `for ${t}`, nUpdates: { one: '# update', other: '# updates' },
+    reading: (p, n) => `Reading ${p} … ${n} found`, done: { one: '# entry read.', other: '# entries read.' },
+    unreadable: (n, f) => `Not readable in “${f}”: ${n}.`, offline: f => `“${f}” can't be reached. Is the drive connected?`,
+    notSaved: "The list couldn't be saved and will be gone after closing.", changeNotSaved: "The change couldn't be saved.",
+    openFailed: m => `The folder couldn't be opened: ${m}`, denied: f => `No access to: ${f}. Please press “Rescan” again and allow access.`,
+    improved: 'Detection has been improved. Please press “Rescan” once or add the folder again.',
+    noHit: 'No match in this tab', noHitText: 'Change the search or the filter. The numbers on the tabs show matches.',
+    noSpiel: 'No games detected', noUpdate: 'No updates detected', noDLC: 'No DLC detected', noKindText: 'Is it in another tab by mistake? Open the entry there and change its type.',
+    nothing: 'No games found', nothingText: 'Supported: game folders containing “sce_sys” as well as PKG, exFAT, FFPKG and FFPFSC files.',
+    start: 'Where is your collection?', startText: 'Add its folder. Subfolders are searched too. Your files are only read and stay on this PC.',
+    remove: 'Remove from the list (files are kept)', removeOne: f => `Remove “${f}” from the list`, pick: 'Choose the folder with your collection'
+  },
+  ru: {
+    search: 'Поиск игры или ID', console: 'Консоль', both: 'PS5 и PS4', sort: 'Сортировка', byName: 'По названию', byNew: 'Недавно изменённые', titleId: 'ID игры',
+    rescan: 'Обновить список', add: 'Добавить папку', type: 'Тип', games: 'Игры', updates: 'Обновления', dlc: 'DLC', perRow: 'В ряду', entries: 'Записи',
+    game: 'Игра', update: 'Обновление', gameName: 'Название игры', save: 'Сохранить', ownCover: 'Своя обложка', rename: 'Переименовать', show: 'Показать в папке',
+    reset: 'Вернуть исходное', close: 'Закрыть', version: 'Версия', firmware: 'Прошивка от', format: 'Формат', size: 'Размер', location: 'Расположение',
+    note: 'Примечание', guessed: 'Название взято из имени файла', belongs: 'Относится к', extras: 'Обновления и DLC', folder: 'Папка', GB: 'ГБ', MB: 'МБ',
+    forGame: t => `для ${t}`, nUpdates: { one: '# обновление', few: '# обновления', many: '# обновлений', other: '# обновления' },
+    reading: (p, n) => `Чтение ${p} … найдено: ${n}`, done: { one: 'Прочитана # запись.', few: 'Прочитано # записи.', many: 'Прочитано # записей.', other: 'Прочитано # записи.' },
+    unreadable: (n, f) => `Не удалось прочитать в «${f}»: ${n}.`, offline: f => `Папка «${f}» недоступна. Диск подключён?`,
+    notSaved: 'Не удалось сохранить список, после закрытия он пропадёт.', changeNotSaved: 'Не удалось сохранить изменение.',
+    openFailed: m => `Не удалось открыть папку: ${m}`, denied: f => `Нет доступа: ${f}. Нажмите «Обновить список» ещё раз и разрешите доступ.`,
+    improved: 'Распознавание улучшено. Нажмите «Обновить список» или добавьте папку заново.',
+    noHit: 'На этой вкладке ничего не найдено', noHitText: 'Измените запрос или фильтр. Числа на вкладках показывают количество совпадений.',
+    noSpiel: 'Игры не распознаны', noUpdate: 'Обновления не распознаны', noDLC: 'DLC не распознаны', noKindText: 'Запись оказалась на другой вкладке? Откройте её там и измените тип.',
+    nothing: 'Игры не найдены', nothingText: 'Поддерживаются папки игр с «sce_sys», а также файлы PKG, exFAT, FFPKG и FFPFSC.',
+    start: 'Где находится ваша коллекция?', startText: 'Добавьте папку. Вложенные папки тоже просматриваются. Файлы только читаются и остаются на этом ПК.',
+    remove: 'Убрать из списка (файлы останутся)', removeOne: f => `Убрать «${f}» из списка`, pick: 'Выберите папку с вашей коллекцией'
+  }
+};
+let lang = [...navigator.languages].map(l => l.slice(0, 2)).find(l => TEXT[l]) || 'en';
+const tr = (key, ...args) => { const t = TEXT[lang][key]; return typeof t === 'function' ? t(...args) : t; };
+const count = (key, n) => { const t = TEXT[lang][key]; return (t[new Intl.PluralRules(lang).select(n)] || t.other).replace('#', n); };
+const kindName = k => tr({ Spiel: 'game', Update: 'update', DLC: 'dlc' }[k]);
+function applyLang() {
+  document.documentElement.lang = lang; $('lang').value = lang;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = tr(e.dataset.t);
+  for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', tr(e.dataset.label));
+  $('q').placeholder = tr('search');
+  window.native?.lang(lang);
+}
 
 /* ---------- Speicher (nur in diesem Browser) ---------- */
 let dbp;
@@ -243,14 +315,15 @@ function firmware(hex) {
 }
 function fromJson(j) {
   const l = j.localizedParameters || {};
-  const pick = l['de-DE'] || l[l.defaultLanguage] || l['en-US'] || Object.values(l).find(x => x && x.titleName) || {};
+  const name = (...k) => k.map(x => l[x]?.titleName).find(Boolean), titles = { de: name('de-DE'), en: name('en-US', 'en-GB'), ru: name('ru-RU') };
+  const pick = l[l.defaultLanguage] || l['en-US'] || Object.values(l).find(x => x && x.titleName) || {};
   const id = j.titleId || (ID_RE.exec(j.contentId || '') || [''])[0];
-  return { title: pick.titleName || '', id, cid: j.contentId || '', app: 'applicationCategoryType' in j, platform: /^CUSA/i.test(id) ? 'PS4' : 'PS5',
+  return { title: pick.titleName || '', titles, id, cid: j.contentId || '', app: 'applicationCategoryType' in j, platform: /^CUSA/i.test(id) ? 'PS4' : 'PS5',
     version: j.contentVersion || j.masterVersion || '', fw: firmware(j.requiredSystemSoftwareVersion) };
 }
 function fromSfo(s) {
   const cat = String(s.CATEGORY || '');
-  return { title: s.TITLE_03 || s.TITLE || '', id: s.TITLE_ID || '', cid: s.CONTENT_ID || '', platform: 'PS4',
+  return { title: s.TITLE || '', titles: { de: s.TITLE_04, en: s.TITLE_01, ru: s.TITLE_08 }, id: s.TITLE_ID || '', cid: s.CONTENT_ID || '', platform: 'PS4',
     version: s.APP_VER || s.VERSION || '',
     fw: firmware((s.SYSTEM_VER || 0).toString(16).padStart(8, '0')),
     kind: cat.startsWith('gp') ? 'Update' : /^a[cl]/.test(cat) ? 'DLC' : cat.startsWith('gd') ? 'Spiel' : '' };
@@ -489,14 +562,14 @@ function makeGame(root, path, name, format, info, extra) {
   const guess = name.replace(IMAGE_EXT, '').replace(/^[A-Z]{2}\d{4}-(?:PPSA|CUSA)\d{5}_\d\d-([A-Z0-9]{16})/, '$1').replace(/-ac$/i, '').replace(/[\[(]?(PPSA|CUSA)[\s_-]?\d{5}[\])]?/i, '').replace(/[-_.]+(app\d*|patch\d*)?$/i, '').replace(/[_.\s]+/g, ' ').replace(/^[\s-]+|[\s-]+$/g, '');
   const kind = info.kind || kindFromName(name, path) || (info.noExe ? 'DLC' : 'Spiel');
   return { key: root.id + '|' + path, root: root.id, path, name, format, id, cid: info.cid || '',
-    title: info.title || guess || id || name, version: info.version || '', fw: info.fw || '', kind,
+    title: info.title || guess || id || name, titles: info.titles || {}, version: info.version || '', fw: info.fw || '', kind,
     platform: info.platform || (/^CUSA/.test(id) ? 'PS4' : 'PS5'), cover: info.cover || null,
     known: !!info.title, mtime: info.mtime || 0, ...extra };
 }
 async function scan(root, top) {
   const found = [], parts = []; let errors = 0;
   async function walk(node, path, depth, around = []) {
-    $('status').textContent = `Lese ${path} … ${found.length} Spiele gefunden`;
+    $('status').textContent = tr('reading', path, found.length);
     let kids;
     try { kids = await node.list(); } catch (e) { if (!depth) throw e; errors++; return; }
     try {
@@ -542,22 +615,22 @@ async function runScan(list) {
         const { found, errors } = await scan(root, node);
         games = games.filter(g => g.root !== root.id).concat(found);
         total += found.length;
-        if (errors) notes.push(`${errors} Einträge in „${root.name}“ waren nicht lesbar.`);
-      } catch { notes.push(`„${root.name}“ ist nicht erreichbar. Ist das Laufwerk angeschlossen?`); }
+        if (errors) notes.push(tr('unreadable', errors, root.name));
+      } catch { notes.push(tr('offline', root.name)); }
       render();
     }
     if (list.length === roots.length) await save('scan', SCAN_VERSION);
-    if (!await save('games', games) || !await save('roots', roots)) notes.push('Die Liste konnte nicht gespeichert werden und ist nach dem Schließen weg.');
+    if (!await save('games', games) || !await save('roots', roots)) notes.push(tr('notSaved'));
   } finally {
     busy = false; $('add').disabled = $('rescan').disabled = false;
-    $('status').textContent = [`${total} Einträge eingelesen.`, ...notes].join(' ');
+    $('status').textContent = [count('done', total), ...notes].join(' ');
     render();
   }
 }
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 async function addFolder() {
   if (window.native) {
-    const picked = await native.pick();
+    const picked = await native.pick(tr('pick'));
     if (!picked) return;
     let root = roots.find(r => r.path === picked.path);
     if (!root) roots.push(root = { id: newId(), ...picked });
@@ -566,7 +639,7 @@ async function addFolder() {
   if (!window.showDirectoryPicker) return $('dirFile').click();
   let h;
   try { h = await showDirectoryPicker({ id: 'ps5', mode: 'read' }); }
-  catch (e) { if (e.name !== 'AbortError') $('status').textContent = 'Der Ordner konnte nicht geöffnet werden: ' + e.message; return; }
+  catch (e) { if (e.name !== 'AbortError') $('status').textContent = tr('openFailed', e.message); return; }
   let root;
   for (const r of roots) if (r.handle && await r.handle.isSameEntry(h).catch(() => false)) root = r;
   if (!root) roots.push(root = { id: newId(), name: h.name, handle: h });
@@ -590,7 +663,7 @@ $('rescan').onclick = async () => {
     p === 'granted' ? list.push({ root, node: fromHandle(root.handle) }) : denied.push(root.name);
   }
   await runScan(list);
-  if (denied.length) $('status').textContent += ` Kein Zugriff auf: ${denied.join(', ')}. Bitte nochmal „Neu einlesen“ drücken und den Zugriff erlauben.`;
+  if (denied.length) $('status').textContent += ' ' + tr('denied', denied.join(', '));
 };
 
 /* ---------- Anzeige ---------- */
@@ -600,12 +673,11 @@ const kindOf = g => custom['art|' + g.key] || g.kind || 'Spiel';
 const cKey = g => { const k = kindOf(g); return !g.id || k === 'DLC' ? g.key : g.id + (k === 'Update' ? k : ''); };
 const baseOf = g => kindOf(g) === 'Spiel' || !g.id ? null : games.find(b => b.id === g.id && kindOf(b) === 'Spiel');
 const extrasOf = g => kindOf(g) !== 'Spiel' || !g.id ? [] : games.filter(x => x.id === g.id && kindOf(x) !== 'Spiel')
-  .sort((a, b) => kindOf(b).localeCompare(kindOf(a)) || b.version.localeCompare(a.version, 'de', { numeric: true }) || titleOf(a).localeCompare(titleOf(b), 'de', { numeric: true }));
+  .sort((a, b) => kindOf(b).localeCompare(kindOf(a)) || b.version.localeCompare(a.version, lang, { numeric: true }) || titleOf(a).localeCompare(titleOf(b), lang, { numeric: true }));
 let tab = 'Spiel';
-const TABS = { Spiel: 'Spiele', Update: 'Updates', DLC: 'DLC' };
 const titleOf = g => {
   const own = custom[cKey(g)]?.title, b = !own && !g.known && kindOf(g) === 'Update' && baseOf(g);
-  return own || (b ? titleOf(b) : g.title); // Update ohne lesbaren Titel heißt wie sein Spiel
+  return own || (b ? titleOf(b) : g.titles?.[lang] || g.title); // Update ohne lesbaren Titel heißt wie sein Spiel
 };
 const ownCover = g => custom[cKey(g)]?.cover || g.cover;
 const coverOf = g => { const b = ownCover(g) ? null : baseOf(g); return ownCover(g) || (b && ownCover(b)); };
@@ -617,13 +689,13 @@ function fillCover(box, g) {
   const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.replaceWith(el('div', 'none', titleOf(g))); img.src = url(c);
   box.append(img);
 }
-const fmtName = g => g.format === 'EXFAT' ? 'exFAT' : g.format;
+const fmtName = g => g.format === 'EXFAT' ? 'exFAT' : g.format === 'Ordner' ? tr('folder') : g.format;
 function subOf(g) {
   const k = kindOf(g), b = baseOf(g);
-  if (k === 'Update') return [g.platform, g.version && 'Version ' + g.version, g.id].filter(Boolean).join(' · ');
-  if (k === 'DLC') return b && titleOf(b) !== titleOf(g) ? 'für ' + titleOf(b) : [g.platform, g.id].filter(Boolean).join(' · ');
+  if (k === 'Update') return [g.platform, g.version && tr('version') + ' ' + g.version, g.id].filter(Boolean).join(' · ');
+  if (k === 'DLC') return b && titleOf(b) !== titleOf(g) ? tr('forGame', titleOf(b)) : [g.platform, g.id].filter(Boolean).join(' · ');
   const x = extrasOf(g), u = x.filter(e => kindOf(e) === 'Update').length, d = x.length - u;
-  return [g.platform, u && (u === 1 ? '1 Update' : u + ' Updates'), d && d + ' DLC', !x.length && g.id].filter(Boolean).join(' · ');
+  return [g.platform, u && count('nUpdates', u), d && d + ' DLC', !x.length && g.id].filter(Boolean).join(' · ');
 }
 function render() {
   const q = $('q').value.trim().toLowerCase(), pf = $('platform').value, s = $('sort').value;
@@ -634,7 +706,7 @@ function render() {
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
     b.querySelector('span').textContent = hits.filter(g => kindOf(g) === b.dataset.kind).length;
   }
-  const byTitle = (a, b) => titleOf(a).localeCompare(titleOf(b), 'de', { numeric: true });
+  const byTitle = (a, b) => titleOf(a).localeCompare(titleOf(b), lang, { numeric: true });
   list.sort(s === 'new' ? (a, b) => b.mtime - a.mtime || byTitle(a, b) : s === 'id' ? (a, b) => a.id.localeCompare(b.id) || byTitle(a, b) : byTitle);
   $('grid').replaceChildren(...list.map(g => {
     const b = el('button', 'game'), c = el('div', 'cover');
@@ -647,13 +719,11 @@ function render() {
   $('tabs').hidden = !games.length;
   $('rescan').hidden = !roots.some(r => r.handle || r.path);
   $('empty').hidden = list.length > 0 || busy;
-  $('emptyTitle').textContent = games.length ? (inTab ? 'Kein Treffer in diesem Tab' : { Spiel: 'Keine Spiele erkannt', Update: 'Keine Updates erkannt', DLC: 'Keine DLCs erkannt' }[tab]) : roots.length ? 'Keine Spiele gefunden' : 'Wo liegt deine Sammlung?';
-  $('emptyText').textContent = games.length ? (inTab ? 'Ändere die Suche oder den Filter. Die Zahlen an den Tabs zeigen Treffer.' : 'Falsch einsortiert? Öffne den Eintrag in einem anderen Tab und ändere dort die Art.') : roots.length
-    ? 'Erkannt werden Spielordner mit „sce_sys“ sowie PKG-, exFAT- und FFPKG-Dateien.'
-    : 'Füge den Ordner hinzu. Unterordner werden mit durchsucht, deine Dateien werden nur gelesen und bleiben auf diesem PC.';
+  const why = games.length ? (inTab ? ['noHit', 'noHitText'] : ['no' + tab, 'noKindText']) : roots.length ? ['nothing', 'nothingText'] : ['start', 'startText'];
+  $('emptyTitle').textContent = tr(why[0]); $('emptyText').textContent = tr(why[1]);
   $('roots').replaceChildren(...roots.map(r => {
     const d = el('div', 'root', r.name), x = el('button', '', '×');
-    x.setAttribute('aria-label', `„${r.name}“ aus der Liste nehmen`); x.title = 'Aus der Liste nehmen (Dateien bleiben)';
+    x.setAttribute('aria-label', tr('removeOne', r.name)); x.title = tr('remove');
     x.onclick = async () => {
       if (busy) return;
       roots = roots.filter(y => y !== r); games = games.filter(g => g.root !== r.id);
@@ -668,19 +738,19 @@ function layout() {
   document.documentElement.style.setProperty('--cols', n);
   $('colsOut').textContent = n;
 }
-const fmtSize = n => n >= 1e9 ? (n / 1e9).toLocaleString('de', { maximumFractionDigits: 1 }) + ' GB' : (n / 1e6).toLocaleString('de', { maximumFractionDigits: 1 }) + ' MB';
+const fmtSize = n => n >= 1e9 ? (n / 1e9).toLocaleString(lang, { maximumFractionDigits: 1 }) + ' ' + tr('GB') : (n / 1e6).toLocaleString(lang, { maximumFractionDigits: 1 }) + ' ' + tr('MB');
 function openDetail(g) {
   current = g; $('dForm').hidden = true; $('dShow').hidden = !diskPath(g);
   fillCover($('dCover'), g);
   $('dTitle').textContent = titleOf(g);
-  const rows = [['Konsole', g.platform], ['Titel-ID', g.id], ['Version', g.version], ['Firmware ab', g.fw], ['Format', fmtName(g)],
-    ['Größe', g.size ? fmtSize(g.size) : ''], ['Speicherort', diskPath(g) || g.path], ['Hinweis', g.known ? '' : 'Titel aus dem Dateinamen abgeleitet']];
+  const rows = [[tr('console'), g.platform], [tr('titleId'), g.id], [tr('version'), g.version], [tr('firmware'), g.fw], [tr('format'), fmtName(g)],
+    [tr('size'), g.size ? fmtSize(g.size) : ''], [tr('location'), diskPath(g) || g.path], [tr('note'), g.known ? '' : tr('guessed')]];
   $('dInfo').replaceChildren(...rows.filter(r => r[1]).flatMap(r => [el('dt', '', r[0]), el('dd', '', r[1])]));
   $('dKind').value = kindOf(g);
   const b = baseOf(g), rel = b ? [b] : extrasOf(g);
-  $('dRelTitle').textContent = b ? 'Gehört zu' : 'Updates und DLC'; $('dRel').hidden = !rel.length;
+  $('dRelTitle').textContent = tr(b ? 'belongs' : 'extras'); $('dRel').hidden = !rel.length;
   $('dRelList').replaceChildren(...rel.map(x => {
-    const e = el('button', '', [titleOf(x), b ? '' : kindOf(x), !b && kindOf(x) === 'Update' ? x.version : ''].filter(Boolean).join(' · '));
+    const e = el('button', '', [titleOf(x), b ? '' : kindName(kindOf(x)), !b && kindOf(x) === 'Update' ? x.version : ''].filter(Boolean).join(' · '));
     e.onclick = () => openDetail(x); return e;
   }));
   $('dReset').hidden = !custom[cKey(g)];
@@ -690,7 +760,7 @@ async function setCustom(change) {
   const k = cKey(current);
   if (change) custom[k] = { ...custom[k], ...change }; else delete custom[k];
   openDetail(current); render();
-  if (!await save('custom', custom)) $('status').textContent = 'Die Änderung konnte nicht gespeichert werden.';
+  if (!await save('custom', custom)) $('status').textContent = tr('changeNotSaved');
 }
 $('dPick').onclick = () => $('coverFile').click();
 $('coverFile').onchange = async e => {
@@ -706,7 +776,7 @@ $('dKind').onchange = async () => {
   const k = 'art|' + current.key, v = $('dKind').value;
   if (v === current.kind) delete custom[k]; else custom[k] = v;
   openDetail(current); render();
-  if (!await save('custom', custom)) $('status').textContent = 'Die Änderung konnte nicht gespeichert werden.';
+  if (!await save('custom', custom)) $('status').textContent = tr('changeNotSaved');
 };
 const tabBtns = [...document.querySelectorAll('[role=tab]')];
 tabBtns.forEach((b, i) => {
@@ -718,18 +788,20 @@ tabBtns.forEach((b, i) => {
 });
 $('dClose').onclick = () => $('dlg').close();
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('lang').onchange = () => { lang = $('lang').value; applyLang(); if (!busy) $('status').textContent = ''; render(); save('lang', lang); };
 $('q').oninput = $('platform').onchange = $('sort').onchange = render;
 $('cols').oninput = () => { layout(); save('cols', $('cols').value); };
 addEventListener('resize', layout);
 
 (async () => {
-  render(); layout();
+  const saved = await load('lang', lang); if (TEXT[saved]) lang = saved;
+  applyLang(); render(); layout();
   [games, roots, custom] = await Promise.all([load('games', []), load('roots', []), load('custom', {})]);
   $('cols').value = await load('cols', 5);
   render(); layout();
   if (games.length && await load('scan', 0) < SCAN_VERSION) {
     if (window.native) $('rescan').click();
-    else $('status').textContent = 'Die Erkennung wurde verbessert. Bitte einmal „Neu einlesen“ drücken oder den Ordner neu hinzufügen.';
+    else $('status').textContent = tr('improved');
   }
 })();
 </script>

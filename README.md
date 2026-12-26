@@ -1,10 +1,10 @@
 # Game-Homebrew-Explorer
 
-[Deutsch](#deutsch) · [English](#english)
+[Deutsch](#deutsch) · [English](#english) · [Русский](#русский)
 
-![Game-Homebrew-Explorer](docs/screenshot.png)
+![Game-Homebrew-Explorer](docs/screenshot-en.png)
 
-*Alle Cover und Titel in den Bildern sind Platzhalter. / All covers and titles shown are placeholders.*
+*Alle Cover und Titel in den Bildern sind Platzhalter. / All covers and titles shown are placeholders. / Все обложки и названия на изображениях вымышлены.*
 
 ---
 
@@ -12,7 +12,7 @@
 
 Zeigt deine lokale Spiele- und Homebrew-Sammlung für PS5 und PS4 mit Covern an. Läuft komplett offline.
 
-**Version 0.8a** (frühe Vorabversion) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
+**Version 0.9a** (frühe Vorabversion) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
 
 ### Funktionen
 
@@ -20,6 +20,7 @@ Zeigt deine lokale Spiele- und Homebrew-Sammlung für PS5 und PS4 mit Covern an.
 - Tabs für **Spiele**, **Updates** und **DLC**, mit Zuordnung zum passenden Spiel
 - 2 bis 10 Cover pro Reihe, passt sich dem Bildschirm an
 - Suche, Filter, Sortierung, eigene Cover und Namen
+- Oberfläche auf Deutsch, Englisch und Russisch
 - Keine Netzwerkverbindung; deine Dateien werden nur gelesen, nie verändert
 
 ![Details](docs/details.png)
@@ -72,17 +73,18 @@ Dies ist ein unabhängiges Projekt und kein Produkt von Sony Interactive Enterta
 
 Shows your local PS5 and PS4 game and homebrew collection with cover art. Runs entirely offline.
 
-**Version 0.8a** (early preview) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
-
-The app's interface is currently in German only.
+**Version 0.9a** (early preview) · [Download](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
 
 ### Features
 
 - Reads title, ID, version and cover directly from your files
-- Tabs for **games** (Spiele), **updates** and **DLC**, each linked to the matching game
+- Tabs for **games**, **updates** and **DLC**, each linked to the matching game
 - 2 to 10 covers per row, adapts to your screen
 - Search, filters, sorting, custom covers and names
+- Interface in English, German and Russian
 - No network connection; your files are only read, never changed
+
+![Details](docs/details-en.png)
 
 ### Supported formats
 
@@ -95,7 +97,7 @@ The app's interface is currently in German only.
 | `.ffpfs`, `.ffpfsc` | unsigned and unencrypted, including nested images |
 
 PS5 updates are currently detected by file or folder name only, for example `-patch` or `Update`.
-If an entry ends up in the wrong tab, open it and change its type under "Art".
+If an entry ends up in the wrong tab, open it and change its "Type".
 
 ### Getting started
 
@@ -128,7 +130,68 @@ This is an independent project. It is not a Sony Interactive Entertainment produ
 
 ---
 
-## Lizenz und Dank / License and credits
+## Русский
+
+Показывает вашу локальную коллекцию игр и homebrew для PS5 и PS4 с обложками. Работает полностью офлайн.
+
+**Версия 0.9a** (ранняя предварительная версия) · [Скачать](https://github.com/AlexZ1402/Game-Homebrew-Explorer/releases)
+
+### Возможности
+
+- Читает название, ID, версию и обложку прямо из файлов
+- Вкладки **Игры**, **Обновления** и **DLC** с привязкой к соответствующей игре
+- От 2 до 10 обложек в ряду, подстраивается под размер экрана
+- Поиск, фильтры, сортировка, свои обложки и названия
+- Интерфейс на русском, немецком и английском языках
+- Без подключения к сети; файлы только читаются и никогда не изменяются
+
+![Подробности](docs/details-ru.png)
+
+### Поддерживаемые форматы
+
+| Формат | Примечание |
+|---|---|
+| Папки с `sce_sys` | PS5 и PS4 |
+| `.pkg` | если название и обложка не зашифрованы |
+| `.exfat` | |
+| `.ffpkg` | UFS2 |
+| `.ffpfs`, `.ffpfsc` | без подписи и шифрования, включая вложенные образы |
+
+Обновления PS5 пока распознаются только по имени файла или папки, например `-patch` или `Update`.
+Если запись попала не на ту вкладку, откройте её и измените «Тип».
+
+### Запуск
+
+**AppImage (Linux, 64 бит):**
+
+```sh
+chmod +x Game-Homebrew-Explorer-x86_64.AppImage
+./Game-Homebrew-Explorer-x86_64.AppImage
+```
+
+**Без установки:** откройте `app/index.html` в Chrome или Edge.
+
+**Из исходного кода:**
+
+```sh
+npm install
+npm start        # запуск
+npm run build    # сборка AppImage, нужны curl и squashfs-tools
+```
+
+### Чего программа не делает
+
+Game-Homebrew-Explorer не создаёт, не расшифровывает, не скачивает и не распространяет игры и не обходит защиту от копирования.
+В ней нет игровых данных, ключей и обложек. Используйте её только с homebrew и материалами, на использование которых у вас есть законное право.
+
+### Правовая информация
+
+Это независимый проект, а не продукт Sony Interactive Entertainment. Он никак не связан с Sony.
+«PlayStation», «PS4» и «PS5» являются товарными знаками Sony Interactive Entertainment Inc. и упоминаются только для указания совместимости.
+
+---
+
+## Lizenz und Dank / License and credits / Лицензия и благодарности
 
 - Lizenz / License: [GPL-3.0-or-later](LICENSE)
 - [MkPFS](https://github.com/PSBrew/MkPFS) (GPLv3): Referenz für den Aufbau der PFS- und PFSC-Abbilder / reference for the PFS and PFSC image layout
