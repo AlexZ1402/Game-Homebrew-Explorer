@@ -126,7 +126,7 @@ const $ = id => document.getElementById(id);
 const IMAGE_EXT = /(\.(pkg|exfat|ffpkg|ffpfs|ffpfsc|img))+$/i;
 const ID_RE = /(PPSA|CUSA)[\s_-]?(\d{5})/i;
 const MAX_DEPTH = 6;
-const SCAN_VERSION = 5; // erhöhen, wenn sich die Erkennung ändert
+const SCAN_VERSION = 6; // erhöhen, wenn sich die Erkennung ändert
 let games = [], roots = [], custom = {}, busy = false, current = null;
 
 /* ---------- Sprachen ---------- */
@@ -544,8 +544,10 @@ async function readImage(f, depth = 0) {
 /* ---------- Einlesen ---------- */
 const UPD = /[-_ .\[(](patch(es)?|updates?|upd)\d*(?![a-z])/i, DLC = /[-_ .\[(](dlcs?|add-?ons?|addcont)\d*(?![a-z])/i;
 function kindFromName(name, path) {
-  const patched = /-A(\d{4})-V\d{4}/i.exec(name);
-  if (patched && +patched[1] > 100) return 'Update';
+  // A = App-Version, V = Stand des Pakets: nur wenn A höher ist, ist es ein reines Update.
+  // Gleiche Nummern (A0118-V0118) sind ein komplettes Spiel mit eingebautem Update.
+  const ver = /-A(\d{4})-V(\d{4})/i.exec(name);
+  if (ver) return +ver[1] > +ver[2] ? 'Update' : 'Spiel';
   if (/(PPSA|CUSA)\d{5}.*-ac$/i.test(name)) return 'DLC'; // Endung von PS5-Dumpern
   // "Spiel + Update + DLC" ist ein Komplettpaket, also ein Spiel
   const bundle = /[+&]|\b(incl|inkl|mit|with|all)\b/i.test(name) || (UPD.test(name) && DLC.test(name));
