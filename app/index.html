@@ -771,7 +771,8 @@ $('coverFile').onchange = async e => {
 };
 $('dName').onclick = () => { $('dForm').hidden = false; $('dInput').value = titleOf(current); $('dInput').select(); };
 $('dForm').onsubmit = e => { e.preventDefault(); const t = $('dInput').value.trim(); if (t) setCustom({ title: t }); };
-const diskPath = g => { const r = roots.find(r => r.id === g.root); return r?.path ? r.path.replace(/\/$/, '') + g.path.slice(r.name.length) : ''; };
+const diskPath = g => { const r = roots.find(r => r.id === g.root); if (!r?.path) return '';
+  const win = /^([a-z]:|\\\\)/i.test(r.path), p = r.path.replace(win ? /[\\/]$/ : /\/$/, '') + g.path.slice(r.name.length); return win ? p.replace(/\//g, '\\') : p; };
 $('dShow').onclick = () => native.show(diskPath(current));
 $('dReset').onclick = () => setCustom(null);
 $('dKind').onchange = async () => {

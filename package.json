@@ -5,6 +5,36 @@
   "private": true,
   "description": "Zeigt deine lokale Spiele- und Homebrew-Sammlung offline mit Covern an",
   "license": "GPL-3.0-or-later",
-  "scripts": { "start": "electron app", "build": "bash build.sh" },
-  "devDependencies": { "electron": "45.8.2" }
+  "scripts": {
+    "start": "electron app",
+    "build": "bash build.sh",
+    "build:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.alexz1402.game-homebrew-explorer",
+    "productName": "Game-Homebrew-Explorer",
+    "electronVersion": "45.8.2",
+    "directories": {
+      "app": "app",
+      "output": "dist"
+    },
+    "electronLanguages": [
+      "de",
+      "en-US",
+      "ru"
+    ],
+    "extraFiles": [
+      "LICENSE"
+    ],
+    "win": {
+      "icon": "app/icon.png"
+    },
+    "portable": {
+      "artifactName": "Game-Homebrew-Explorer-x86_64.exe"
+    }
+  }
 }

@@ -15,7 +15,8 @@ const store = () => path.join(app.getPath('userData'), 'ordner.json');
 // Gelesen wird nur in Ordnern, die der Benutzer selbst ausgewählt hat.
 function check(p) {
   p = path.resolve(String(p));
-  if (!allowed.some(r => p === r || p.startsWith(r.replace(/\/$/, '') + '/'))) throw new Error('Ordner nicht freigegeben');
+  const inside = r => { const rel = path.relative(r, p); return rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel); };
+  if (!allowed.some(inside)) throw new Error('Ordner nicht freigegeben');
   return p;
 }
 ipcMain.handle('pick', async (e, title) => {
